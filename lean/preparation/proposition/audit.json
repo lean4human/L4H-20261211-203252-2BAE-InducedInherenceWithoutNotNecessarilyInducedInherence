@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Having either root forces a positive pattern size. Arbitrary finite host size and graph adjacency permit disconnected hosts.",
+      "clause": "pattern-and-roots",
+      "conclusion": "The same ordered pair of roots is used for both inherence predicates, on the same graph.",
+      "definitions": "SimpleGraph gives symmetric loopless adjacency, and the cardinality of each finite neighbor set is its degree.",
+      "dependencies": "Finite relabeling preserves adjacency, root equality and the numbers of neighbors. The proof context on pages twelve and thirteen uses maximal selections and longest paths.",
+      "hypotheses": "Section One, subsection Two orders the two roots by nondecreasing degree and explicitly allows them to coincide.",
+      "nonvacuity": "A size-one graph supplies a legitimate pair of coincident roots. The order condition also permits equal degrees at distinct roots.",
+      "quantifiers": "The outer existential quantifies one natural size, one graph of that size and two vertices of that graph.",
+      "scope_and_credit": "The order and root convention are part of the four authors' preliminaries. Question Eight dot Six imposes no connectedness or leaf condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coincident root has one image vertex, and different roots have different images by injectivity.",
+      "clause": "copies",
+      "conclusion": "The induced image has exactly the transported adjacency relation. In the not necessarily induced mode the transported edges form a subgraph of the host.",
+      "definitions": "An embedding is injective. Its image with transported edges gives a copy, rooted at the images of the chosen roots.",
+      "dependencies": "SimpleGraph.Adj supplies the edges, and the Boolean guard restricts adjacency reflection to the induced mode.",
+      "hypotheses": "Preservation of adjacency is required in both modes. In the induced mode the implication also reflects host adjacency back to pattern adjacency.",
+      "nonvacuity": "The identity embedding meets either copy condition, so both predicates admit eligible hosts for any pattern.",
+      "quantifiers": "Each candidate embedding must satisfy the adjacency conditions for every ordered pair of pattern vertices.",
+      "scope_and_credit": "Page four describes the subgraph embedding. The introduction on page two specifies induced copies in the framework credited to Avoidability beyond paths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the roots coincide, the fresh endpoints still differ and both are adjacent to the common root image. With fewer than two fresh vertices there is no extension.",
+      "clause": "extensions",
+      "conclusion": "Every eligible pair gives an extension in its mode. In the subgraph mode the two pendant edges can be selected while extra host edges are permitted.",
+      "definitions": "The fresh vertices represent the endpoints of the two pendant edges, and their two positions specify the corresponding roots.",
+      "dependencies": "The reverse implications about neighbors use injectivity to identify each designated pattern root from its image. The symmetric adjacency relation allows either orientation of each attachment edge.",
+      "hypotheses": "The endpoints must be distinct and have their designated root adjacencies. The induced mode also excludes the edge between them and every other adjacency into the copy.",
+      "nonvacuity": "The assumptions test exactly which host pairs give extensions and allow a copy to have none, as in the paper's simplicial case.",
+      "quantifiers": "For each candidate copy, the condition ranges over all ordered pairs of new host vertices outside its full image.",
+      "scope_and_credit": "The pendant extension is described on page two for induced copies and on pages four and five for subgraph copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single edge can close a not necessarily induced extension when it joins the endpoints. The induced extension requires nonadjacent endpoints.",
+      "clause": "closure",
+      "conclusion": "A walk in the available subgraph gives a path there by deleting repetitions. In the induced mode, a shortest such path has no chords.",
+      "definitions": "The available set is the complement of the copy image in the not necessarily induced mode. In the induced mode it consists of the endpoints and vertices outside the closed neighborhood of the image.",
+      "dependencies": "Inducing on the available set restricts both the reachable walk and its underlying path to that set. Adjacency between retained vertices is inherited from the host.",
+      "hypotheses": "Both endpoints lie outside the image. The induced closure allows them despite their root adjacencies, while every internal vertex must avoid adjacency to all image vertices.",
+      "nonvacuity": "The explicit endpoint exceptions allow the induced reachability test to have endpoints in its vertex set even though the endpoints are neighbors of roots.",
+      "quantifiers": "For each eligible pair there must exist a connection between the two designated endpoints in the subgraph on the available vertices.",
+      "scope_and_credit": "Page two describes the induced closure. Its pendant adjacencies place the two endpoints inside the closed neighborhood, so the outside-neighborhood requirement applies to the internal part of the closing path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs that fail an extension condition impose no requirement, and a copy with zero extensions is therefore avoidable.",
+      "clause": "avoidable-copy",
+      "conclusion": "A copy is avoidable exactly when every pair that gives one of its extensions admits the required closing path.",
+      "definitions": "The chosen embedding must give a copy, and avoidability is the universal closure condition for its extensions.",
+      "dependencies": "The avoidable copy and its extensions use the same embedding, which fixes its image, roots and the vertex set excluded by closure.",
+      "hypotheses": "The extension hypotheses and its closing path are evaluated in the host used to choose this copy, with the same mode throughout.",
+      "nonvacuity": "A host with exactly the pattern vertices already gives an extension-free identity copy. In larger hosts the universal closure test can fail.",
+      "quantifiers": "After a copy is chosen, the formula requires closure for all eligible extensions of that very copy.",
+      "scope_and_credit": "Definition One dot Six and the introduction to the induced framework both describe a copy with no extensions as avoidable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host without a qualifying copy, including the empty host, imposes no avoidability obligation.",
+      "clause": "host-inherence",
+      "conclusion": "The implication expresses inherence. Its failure is witnessed by a containing host in which every qualifying copy fails avoidability.",
+      "definitions": "The first copy witnesses containment. The second existential can choose any embedding that gives a qualifying avoidable copy.",
+      "dependencies": "The antecedent and conclusion use the same isCopy predicate, and the same Boolean determines the extension and closure tests.",
+      "hypotheses": "Both host containment and the required avoidable copy are evaluated in the chosen setting for the same rooted pattern.",
+      "nonvacuity": "The host given by the pattern has a copy in either mode, so a failure of inherence must exhibit a containing host with a genuine obstruction.",
+      "quantifiers": "For every finite host, existence of one qualifying copy entails existence of an avoidable copy in that host.",
+      "scope_and_credit": "The introduction gives the induced definition. Definitions One dot Eight and One dot Nine provide the corresponding inherence and confinement notions for subgraph copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same graph and roots appear in both modes, including the case of coincident roots or disconnected patterns.",
+      "clause": "comparison-direction",
+      "conclusion": "The theorem asks for existence in the induced-to-NNI direction. Its negation says that every induced-inherent two-rooted graph is NNI-inherent.",
+      "definitions": "The true Boolean selects induced copies and extensions, and the false Boolean selects not necessarily induced copies and extensions.",
+      "dependencies": "The final conjunction calls the same local inherence definition twice, once for each mode, with a negation on the NNI call.",
+      "hypotheses": "The positive side requires every induced-containing host to have an induced avoidable copy. The negative side requires a host containing an NNI copy in which every NNI copy fails avoidability.",
+      "nonvacuity": "An isolated example of NNI confinement provides one side of a possible witness and still requires induced inherence for that pattern.",
+      "quantifiers": "The outer witness serves both conjuncts. Each conjunct uses its own universal host formula before the second is negated.",
+      "scope_and_credit": "The four paper authors pose this as Question Eight dot Six. Their earlier Petersen graph example gives NNI inherence with failure of induced inherence for its pattern.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c9c7a7a1b14010ee5f3deaf696a0938dcfbea4a13f42abcc53b1aa36148d949",
+  "repository": "lean4human/L4H-20261211-203252-2BAE-InducedInherenceWithoutNotNecessarilyInducedInherence",
+  "reviewer_operation": "site-review-qRxjoFub1uUkVcrdr8Y4qaTYCQDVggXoP_OV3JSelVY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full question on printed page twenty-five is an existential question about a single two-rooted graph. The audit follows the root convention, copies and extensions through the two closure tests, avoidability and both host quantifiers. The final conjunction gives induced inherence together with failure of NNI inherence. The finite simple graph domain reflects the paper's graph-theoretic setting, including the maximal-choice and longest-path arguments in its path results. Question Eight dot Six carries no connectedness assumption, and Section Six treats disconnected patterns.",
+  "source_digest": "3620b1caabc44eed48eb8a3836e9e24121c4c7bdada061437fdff6d34a6f8bbb",
+  "target_id": "proposition"
+}

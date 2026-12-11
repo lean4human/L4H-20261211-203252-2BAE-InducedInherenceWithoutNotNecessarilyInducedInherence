@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite and simple. The roots $s$ and $t$ may coincide. They are ordered so that $d_H(s)\\le d_H(t)$. The pattern $H$ and the host $G$ may be disconnected.",
+      "id": "pattern-and-roots",
+      "lean_fragment": "  ∃ (n : ℕ) (H : SimpleGraph (Fin n)) (s t : Fin n),\n    (H.neighborSet s).ncard ≤ (H.neighborSet t).ncard ∧\n    (let inherent (induced : Bool) : Prop :=\n      ∀ (m : ℕ) (G : SimpleGraph (Fin m)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $(H,s,t)$ in $G$ is specified by an injective map $f\\colon V(H)\\to V(G)$ with roots $f(s)$ and $f(t)$. An NNI copy preserves adjacency. An induced copy preserves both adjacency and nonadjacency.",
+      "id": "copies",
+      "lean_fragment": "        let isCopy (f : Fin n ↪ Fin m) : Prop :=\n          ∀ u v, (H.Adj u v → G.Adj (f u) (f v)) ∧\n            (induced = true → G.Adj (f u) (f v) → H.Adj u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An extension has distinct new vertices $x,y\\in V(G)\\setminus f(V(H))$ adjacent to $f(s)$ and $f(t)$, respectively. In the induced setting, $x$ and $y$ are nonadjacent and each has only its designated root as a neighbor in the copy.",
+      "id": "extensions",
+      "lean_fragment": "            ∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n              x ≠ y → G.Adj x (f s) → G.Adj y (f t) →\n              (induced = true →\n                ¬ G.Adj x y ∧\n                (∀ u, G.Adj x (f u) → u = s) ∧\n                (∀ u, G.Adj y (f u) → u = t)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An NNI extension is closable if there is a path in $G$ from $x$ to $y$ outside $f(V(H))$. An induced extension is closable if there is such a path whose internal vertices lie outside the closed neighborhood of $f(V(H))$.",
+      "id": "closure",
+      "lean_fragment": "              let available : Set (Fin m) :=\n                {z | z ∉ Set.range f ∧\n                  (induced = true → z = x ∨ z = y ∨ ∀ u, ¬ G.Adj z (f u))}\n              (G.induce available).Reachable\n                ⟨x, ⟨hx, fun _ => Or.inl rfl⟩⟩\n                ⟨y, ⟨hy, fun _ => Or.inr (Or.inl rfl)⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is avoidable in the chosen setting if all its extensions in that setting are closable. This includes a copy with no extensions.",
+      "id": "avoidable-copy",
+      "lean_fragment": "          ∃ f, isCopy f ∧\n            ∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n              x ≠ y → G.Adj x (f s) → G.Adj y (f t) →\n              (induced = true →\n                ¬ G.Adj x y ∧\n                (∀ u, G.Adj x (f u) → u = s) ∧\n                (∀ u, G.Adj y (f u) → u = t)) →\n              let available : Set (Fin m) :=\n                {z | z ∉ Set.range f ∧\n                  (induced = true → z = x ∨ z = y ∨ ∀ u, ¬ G.Adj z (f u))}\n              (G.induce available).Reachable\n                ⟨x, ⟨hx, fun _ => Or.inl rfl⟩⟩\n                ⟨y, ⟨hy, fun _ => Or.inr (Or.inl rfl)⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two-rooted graph is inherent in that setting if every host containing a copy in that setting contains an avoidable copy in the same setting.",
+      "id": "host-inherence",
+      "lean_fragment": "    (let inherent (induced : Bool) : Prop :=\n      ∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n        let isCopy (f : Fin n ↪ Fin m) : Prop :=\n          ∀ u v, (H.Adj u v → G.Adj (f u) (f v)) ∧\n            (induced = true → G.Adj (f u) (f v) → H.Adj u v)\n        (∃ f, isCopy f) →\n          ∃ f, isCopy f ∧\n            ∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n              x ≠ y → G.Adj x (f s) → G.Adj y (f t) →\n              (induced = true →\n                ¬ G.Adj x y ∧\n                (∀ u, G.Adj x (f u) → u = s) ∧\n                (∀ u, G.Adj y (f u) → u = t)) →\n              let available : Set (Fin m) :=\n                {z | z ∉ Set.range f ∧\n                  (induced = true → z = x ∨ z = y ∨ ∀ u, ¬ G.Adj z (f u))}\n              (G.induce available).Reachable\n                ⟨x, ⟨hx, fun _ => Or.inl rfl⟩⟩\n                ⟨y, ⟨hy, fun _ => Or.inr (Or.inl rfl)⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a two-rooted graph $(H,s,t)$ that is inherent in the induced sense and fails to be inherent in the not necessarily induced (NNI) sense?",
+      "id": "comparison-direction",
+      "lean_fragment": "     inherent true ∧ ¬ inherent false)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c5cfc13ddded4fa4201830dd7759d54a3035d3e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over finite simple two-rooted graphs and compares the two inherence predicates for a single choice of graph and roots. It retains all host and extension quantifiers from the two definitions.",
+      "credit": "Vladimir Gurvich, Matjaž Krnc, Martin Milanič, and Mikhail Vyalyi posed this question in Non-induced inherent graphs and developed the induced framework in Avoidability beyond paths.",
+      "motivation": "Changing from induced copies and extensions to the not necessarily induced setting changes which hosts qualify and which extensions must close. The question asks whether this change can destroy inherence for a two-rooted graph.",
+      "statement": "Does there exist a two-rooted graph $(H,s,t)$ that is inherent in the induced sense and fails to be inherent in the not necessarily induced (NNI) sense?",
+      "title": "Induced inherence without NNI inherence"
+    },
+    "zh": {
+      "contribution": "形式命题在有限简单双根图中寻找一个见证，对同一模式图和同一对根比较两种固有性，并保留两种定义中对宿主图和扩张的量化。",
+      "credit": "Vladimir Gurvich、Matjaž Krnc、Martin Milanič 和 Mikhail Vyalyi 在《Non-induced inherent graphs》中提出本问题，并在《Avoidability beyond paths》中建立诱导情形的框架。",
+      "motivation": "从诱导情形改用不必诱导的副本与扩张，会同时改变适用的宿主图和必须闭合的扩张。本题询问这种变化能否使同一个双根图失去固有性。",
+      "statement": "是否存在一个双根图 $(H,s,t)$，在诱导意义下具有固有性，但在不必诱导（NNI）的意义下不具有固有性？",
+      "title": "诱导意义下固有而 NNI 意义下不固有的双根图"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203252-2BAE-InducedInherenceWithoutNotNecessarilyInducedInherence",
+  "review_scope": {
+    "boundary_cases": "The existence of a root makes the pattern nonempty. The empty host and any host without a qualifying copy satisfy the implication vacuously. Coincident roots still require distinct new endpoints, and a copy without extensions is avoidable.",
+    "correspondence": {
+      "conclusion": "A single choice of graph and roots must be inherent with induced copies and extensions and fail to be inherent with not necessarily induced copies and extensions.",
+      "correspondence": "Finite vertex sets are relabeled by initial segments of the natural numbers. The copy map is injective, and the Boolean choice controls adjacency reflection and the additional extension and closure conditions.",
+      "definitions": "The introduction on page two gives induced extensions and closure. Section One, subsection Two on pages four and five gives the root convention, subgraph embeddings, not necessarily induced extension and closure, avoidability and inherence.",
+      "hypotheses": "The pattern and all hosts are finite simple graphs, with disconnected graphs allowed. The two roots belong to the pattern, may coincide and are ordered by nondecreasing degree.",
+      "reviewer": "site-review-qRxjoFub1uUkVcrdr8Y4qaTYCQDVggXoP_OV3JSelVY",
+      "scope": "The target covers the standalone existence question as posed by Gurvich, Krnc, Milanič and Vyalyi. Conjecture Six dot Four concerns a leaf-edge deletion, and Remark Three dot Two supplies the opposite separation.",
+      "source_statement": "Question Eight dot Six in Section Eight on printed page twenty-five of Non-induced inherent graphs asks whether a two-rooted graph is inherent in the induced setting and fails to be inherent in the not necessarily induced setting."
+    },
+    "dependencies": "The formalization uses Mathlib simple graphs, vertex embeddings, cardinalities of neighbor sets and reachability in induced subgraphs. The fixed Trureturing declaration about deleting an edge addresses a separate question.",
+    "domains": "The pattern and hosts each range over simple graphs on arbitrary finite vertex sets. The graph may be disconnected, and the two ordered roots are selected from the same pattern.",
+    "nonvacuity": "Every pattern admits its identity copy in a host with that pattern as its entire graph. Failure of inherence requires a host with a copy and an unclosable extension at every candidate copy.",
+    "preparer": "site-publication-5c5cfc13ddded4fa4201830dd7759d54a3035d3e",
+    "reviewer": "site-review-qRxjoFub1uUkVcrdr8Y4qaTYCQDVggXoP_OV3JSelVY",
+    "source_sha256": "3620b1caabc44eed48eb8a3836e9e24121c4c7bdada061437fdff6d34a6f8bbb",
+    "target_digest": "0d5f3c048b91e7a3d3655da4f598e5f6c280b3bf6de302ad4814dfcee6a06b36"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Gurvich",
+      "Matjaž Krnc",
+      "Martin Milanič",
+      "Mikhail Vyalyi"
+    ],
+    "locator": "Section Eight, Question Eight dot Six, printed page twenty-five",
+    "path": "README.md",
+    "prior_credit": "Vladimir Gurvich, Matjaž Krnc, Martin Milanič, and Mikhail Vyalyi posed this question in Non-induced inherent graphs. The same authors introduced the induced framework in Avoidability beyond paths.",
+    "revision": "5c5cfc13ddded4fa4201830dd7759d54a3035d3e",
+    "sha256": "3620b1caabc44eed48eb8a3836e9e24121c4c7bdada061437fdff6d34a6f8bbb"
+  },
+  "source_digest": "3620b1caabc44eed48eb8a3836e9e24121c4c7bdada061437fdff6d34a6f8bbb",
+  "sources": {
+    "README.md": {
+      "sha256": "3620b1caabc44eed48eb8a3836e9e24121c4c7bdada061437fdff6d34a6f8bbb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (H : SimpleGraph (Fin n)) (s t : Fin n),\n    (H.neighborSet s).ncard ≤ (H.neighborSet t).ncard ∧\n    (let inherent (induced : Bool) : Prop :=\n      ∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n        let isCopy (f : Fin n ↪ Fin m) : Prop :=\n          ∀ u v, (H.Adj u v → G.Adj (f u) (f v)) ∧\n            (induced = true → G.Adj (f u) (f v) → H.Adj u v)\n        (∃ f, isCopy f) →\n          ∃ f, isCopy f ∧\n            ∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n              x ≠ y → G.Adj x (f s) → G.Adj y (f t) →\n              (induced = true →\n                ¬ G.Adj x y ∧\n                (∀ u, G.Adj x (f u) → u = s) ∧\n                (∀ u, G.Adj y (f u) → u = t)) →\n              let available : Set (Fin m) :=\n                {z | z ∉ Set.range f ∧\n                  (induced = true → z = x ∨ z = y ∨ ∀ u, ¬ G.Adj z (f u))}\n              (G.induce available).Reachable\n                ⟨x, ⟨hx, fun _ => Or.inl rfl⟩⟩\n                ⟨y, ⟨hy, fun _ => Or.inr (Or.inl rfl)⟩⟩\n     inherent true ∧ ¬ inherent false)\n",
+    "state": "preparing",
+    "target_digest": "0d5f3c048b91e7a3d3655da4f598e5f6c280b3bf6de302ad4814dfcee6a06b36"
+  },
+  "target_id": "proposition"
+}
