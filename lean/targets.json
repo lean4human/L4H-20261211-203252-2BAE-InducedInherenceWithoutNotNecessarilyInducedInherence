@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203252-2BAE-InducedInherenceWithoutNotNecessarilyInducedInherence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a two-rooted graph $(H,s,t)$ that is inherent in the induced sense and fails to be inherent in the not necessarily induced (NNI) sense?",
+          "title": "Induced inherence without NNI inherence",
+          "value": "The question asks whether passing from induced copies and extensions to not necessarily induced ones can destroy the inherence of a two-rooted graph."
+        },
+        "zh": {
+          "statement": "是否存在一个双根图 $(H,s,t)$，在诱导意义下具有固有性，但在不必诱导（NNI）的意义下不具有固有性？",
+          "title": "诱导意义下固有而 NNI 意义下不固有的双根图",
+          "value": "本题询问，将副本与扩张从诱导情形放宽到不必诱导的情形，是否可能使一个双根图失去固有性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Gurvich",
+          "Matjaž Krnc",
+          "Martin Milanič",
+          "Mikhail Vyalyi"
+        ],
+        "locator": "Section Eight, Question Eight dot Six, printed page twenty-five",
+        "path": "README.md",
+        "prior_credit": "Vladimir Gurvich, Matjaž Krnc, Martin Milanič, and Mikhail Vyalyi posed this question in Non-induced inherent graphs. The same authors introduced the induced framework in Avoidability beyond paths.",
+        "revision": "5c5cfc13ddded4fa4201830dd7759d54a3035d3e",
+        "sha256": "3620b1caabc44eed48eb8a3836e9e24121c4c7bdada061437fdff6d34a6f8bbb"
+      },
+      "state": "preparing",
+      "target_digest": "0d5f3c048b91e7a3d3655da4f598e5f6c280b3bf6de302ad4814dfcee6a06b36"
+    }
+  }
 }
